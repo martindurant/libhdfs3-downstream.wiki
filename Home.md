@@ -1,15 +1,20 @@
 Welcome to the libhdfs3-downstream wiki!
-# Installing dependencies
-apt-get install -qq software-properties-common || die "cannot install software-properties-common"
-    add-apt-repository -y ppa:ubuntu-toolchain-r/test || die "cannot add repository"
-    apt-get update || die "cannot update repository"
-    apt-get install -qq \
-        dpkg-dev debhelper g++ cmake libxml2-dev uuid-dev protobuf-compiler \
-        libprotobuf-dev libgsasl7-dev libkrb5-dev libboost-all-dev || die "cannot install dependencies"
-		
 
-sudo apt install libcurl4-openssl-dev libssl-dev
+INSTALLATION STEPS: Working in Ubuntu:bionic
+# Installing dependencies
+`apt-get install -qq software-properties-common || die "cannot install software-properties-common"
+
+add-apt-repository -y ppa:ubuntu-toolchain-r/test || die "cannot add repository"
+
+apt-get update || die "cannot update repository"
+apt-get install -qq \
+        dpkg-dev debhelper g++ cmake libxml2-dev uuid-dev protobuf-compiler \
+        libprotobuf-dev libgsasl7-dev libkrb5-dev libboost-all-dev || die "cannot install dependencies"`
+		
+`sudo apt install libcurl4-openssl-dev libssl-dev`
+
 # Building gtest and gmock
+<pre>
 sudo apt-get install libgtest-dev
 cd /usr/src/googletest/googletest
 sudo mkdir build
@@ -21,19 +26,20 @@ cd ..
 sudo rm -rf build
 sudo mkdir /usr/local/lib/googletest
 sudo ln -s /usr/lib/libgtest.a /usr/local/lib/googletest/libgtest.a
-sudo ln -s /usr/lib/libgtest_main.a /usr/local/lib/googletest/libgtest_main.a
+sudo ln -s /usr/lib/libgtest_main.a /usr/local/lib/googletest/libgtest_main.a</pre>
 
-cd /usr/src/googletest/googletest
+<pre>
+cd /usr/src/googletest/googlemock
 sudo mkdir build
 cd build
 sudo cmake ..
 sudo make
-sudo cp libgtest* /usr/lib/
+sudo cp libgmock* /usr/lib/
 cd ..
 sudo rm -rf build
-sudo mkdir /usr/local/lib/googletest
-sudo ln -s /usr/lib/libgtest.a /usr/local/lib/googletest/libgtest.a
-sudo ln -s /usr/lib/libgtest_main.a /usr/local/lib/googletest/libgtest_main.a
+sudo mkdir /usr/local/lib/googlemock
+sudo ln -s /usr/lib/libgmock.a /usr/local/lib/googlemock/libgmock.a
+sudo ln -s /usr/lib/libgmock_main.a /usr/local/lib/googlemock/libgmock_main.a</pre>
 
 # Assume libhdfs3 home directory is LIBHDFS3_HOME.
 cd LIBHDFS3_HOME
