@@ -1,0 +1,45 @@
+Welcome to the libhdfs3-downstream wiki!
+# Installing dependencies
+apt-get install -qq software-properties-common || die "cannot install software-properties-common"
+    add-apt-repository -y ppa:ubuntu-toolchain-r/test || die "cannot add repository"
+    apt-get update || die "cannot update repository"
+    apt-get install -qq \
+        dpkg-dev debhelper g++ cmake libxml2-dev uuid-dev protobuf-compiler \
+        libprotobuf-dev libgsasl7-dev libkrb5-dev libboost-all-dev || die "cannot install dependencies"
+		
+
+sudo apt install libcurl4-openssl-dev libssl-dev
+# Building gtest and gmock
+sudo apt-get install libgtest-dev
+cd /usr/src/googletest/googletest
+sudo mkdir build
+cd build
+sudo cmake ..
+sudo make
+sudo cp libgtest* /usr/lib/
+cd ..
+sudo rm -rf build
+sudo mkdir /usr/local/lib/googletest
+sudo ln -s /usr/lib/libgtest.a /usr/local/lib/googletest/libgtest.a
+sudo ln -s /usr/lib/libgtest_main.a /usr/local/lib/googletest/libgtest_main.a
+
+cd /usr/src/googletest/googletest
+sudo mkdir build
+cd build
+sudo cmake ..
+sudo make
+sudo cp libgtest* /usr/lib/
+cd ..
+sudo rm -rf build
+sudo mkdir /usr/local/lib/googletest
+sudo ln -s /usr/lib/libgtest.a /usr/local/lib/googletest/libgtest.a
+sudo ln -s /usr/lib/libgtest_main.a /usr/local/lib/googletest/libgtest_main.a
+
+# Assume libhdfs3 home directory is LIBHDFS3_HOME.
+cd LIBHDFS3_HOME
+mkdir build
+cd build
+../bootstrap
+# If in above "bootstrap" step there is error LIST out of bound index in Platform.cmake file, then update line 10 and replace -dumpversion to -dumpfullversion
+
+Then, the installation is successfull, now build, test and install as per the readme doc
